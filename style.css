@@ -238,3 +238,12 @@ body:has(#sample-view[open]) { overflow: hidden; }
   .intro-film.show-products::before { content: ""; background: url("assets/valve-study.webp") 79% center / cover; }
   .film-shade { background: linear-gradient(to bottom,#10101070,transparent 22%,transparent 49%,#101010ab 88%); }
 }
+
+.inquiry-types { margin: 0 0 1.4rem; padding-inline-start: 1.25rem; line-height: 1.85; }
+.inquiry-types li::marker { color: var(--brass); }
+.contact address small { font-size: .85rem; letter-spacing: normal; white-space: nowrap; }
+.contact address .fax-line { margin: .4rem 0 .4rem 2rem; }
+@media (max-width: 450px) {
+  .contact address a:first-child { font-size: 1.55rem; }
+  .contact address a { gap: .45rem; }
+}
