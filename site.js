@@ -77,8 +77,7 @@ if (window.gsap && window.ScrollTrigger) {
       }
     });
     exit.to([video, film.querySelector('.film-shade')], { y: () => stage.offsetHeight * 0.19, duration: 1 }, 0)
-      .to('.film-mark', { scale: 1.36, '--wipe': '103%', duration: 0.72, ease: 'sine.inOut' }, 0.05)
-      .to('.film-label', { opacity: 0, duration: 0.31 }, 0.05);
+      .to('.film-mark', { scale: 1.36, '--wipe': '103%', duration: 0.72, ease: 'sine.inOut' }, 0.05);
 
     gsap.from('.intro-heading, .intro-detail', {
       y: 24, opacity: 0.32, stagger: 0.10, ease: 'power1.out',
