@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 117" role="img" aria-label="두오산업">
+  <defs>
+    <mask id="rings">
+      <rect width="218" height="117" fill="white"/>
+      <g fill="none" stroke="black" stroke-width="3.8">
+        <circle cx="67" cy="59" r="27.5"/>
+        <circle cx="135" cy="59" r="27.5"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#rings)">
+    <path fill="#205a31" d="M4 2H43C73 2 97 27 97 58S74 115 43 115H4Z"/>
+    <ellipse fill="#a13c26" cx="161" cy="58.5" rx="55.5" ry="57.5"/>
+  </g>
+</svg>
