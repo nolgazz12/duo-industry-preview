@@ -9,7 +9,7 @@
 <title>두오산업 | 황동·청동 부품 제조</title>
 <link rel="icon" type="image/svg+xml" href="assets/duo-mark.svg"/>
 
-<link href="style.css?v=process-2" rel="stylesheet"/>
+<link href="style.css?v=work-1" rel="stylesheet"/>
 <script defer="" src="assets/vendor/swiper-element-12.0.3.min.js"></script>
 <script defer src="assets/vendor/gsap.min.js"></script>
 <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
@@ -20,7 +20,7 @@
 <header class="mast">
 <div class="wrap bar">
 <a aria-label="두오산업 첫 화면" class="brand" href="#main"><img src="assets/duo-mark.svg" alt=""/><span>두오산업<small>DUO INDUSTRY</small></span></a>
-<nav aria-label="주요 메뉴" id="navigation"><a href="#process">제조 공정</a><a href="#quality">검사·납품</a><a href="#components">부품 예시</a><a href="#parts">적용 분야</a><a href="#about">회사 소개</a></nav>
+<nav aria-label="주요 메뉴" id="navigation"><a href="#process">제조 공정</a><a href="#quality">검사·납품</a><a href="#components">제작 부품·적용 분야</a><a href="#about">회사 소개</a></nav>
 <a class="header-cta" href="#contact"><img alt="" src="assets/vendor/lucide-phone.svg"/><span>제작 상담</span></a>
 <button aria-controls="navigation" aria-expanded="false" aria-label="메뉴 열기" class="menu"><img alt="" src="assets/vendor/lucide-menu.svg"/></button>
 </div>
@@ -29,7 +29,7 @@
 <section class="intro" aria-labelledby="hero-title">
   <div class="intro-stage">
     <div class="intro-film">
-      <video id="process-video" muted playsinline loop poster="assets/fornara-assembly-poster.jpg" aria-label="컨베이어와 부품 조립 설비" src="assets/fornara-stockroom.mp4" preload="metadata"></video>
+      <video id="process-video" muted playsinline loop poster="assets/brass-turning.webp" aria-label="선반에서 황동 봉재의 표면을 절삭하는 장면" src="assets/brass-turning.mp4" preload="metadata"></video>
       <div class="film-shade"></div>
       <div class="film-copy wrap">
         <p class="film-label">황동 주조 · 실리콘청동 주조 · CNC 정밀가공</p>
@@ -91,31 +91,36 @@
     </ol>
   </div>
 </section>
-<section class="catalogue" id="components" aria-labelledby="components-title">
-  <div class="wrap section">
-    <div class="catalogue-header">
-      <h2 id="components-title">황동·청동 부품 예시</h2>
-      <p>제조사 카탈로그에서 고른 배관 연결 부품입니다. 사진을 누르면 해당 품목의 원본 사양을 볼 수 있습니다.</p>
-    </div>
-    <!-- 부품 관리: 사진은 assets/products/에 저장합니다. 품목을 추가할 때는 이 목록의 li 한 개를 복사해 사진, 대체텍스트, 재질, 품명, 모델과 링크를 수정합니다. -->
-    <ul class="catalogue-list">
-      <li><a class="catalogue-item" href="https://aalberts-ips.co.uk/products/detail/t1/">
-        <figure><div class="catalogue-image"><img src="assets/products/brass-coupling.webp" loading="lazy" alt="양 끝에서 관을 밀어 끼우는 황동 직선 커플링"/></div>
-          <figcaption><small>황동</small><h3>직선 커플링</h3><span class="model">VSH · T1 ↗</span></figcaption></figure>
-      </a></li>
-      <li><a class="catalogue-item" href="https://aalberts-ips.co.uk/products/detail/t24/">
-        <figure><div class="catalogue-image"><img src="assets/products/brass-tee.webp" loading="lazy" alt="세 방향으로 배관을 연결하는 황동 티"/></div>
-          <figcaption><small>황동</small><h3>분기 티</h3><span class="model">VSH · T24 ↗</span></figcaption></figure>
-      </a></li>
-      <li><a class="catalogue-item" href="https://aalberts-ips.eu/products/detail/sp4092gv/">
-        <figure><div class="catalogue-image"><img src="assets/products/bronze-elbow.webp" loading="lazy" alt="프레스 연결부와 수나사를 갖춘 청동 직각 엘보"/></div>
-          <figcaption><small>청동</small><h3>90° 수나사 엘보</h3><span class="model">VSH · SP4092GV ↗</span></figcaption></figure>
-      </a></li>
-      <li><a class="catalogue-item" href="https://aalberts-ips.eu/products/detail/sp4978gv/">
-        <figure><div class="catalogue-image"><img src="assets/products/bronze-wall-fitting.webp" loading="lazy" alt="벽 고정판과 평행한 두 개의 프레스 연결부를 가진 청동 피팅"/></div>
-          <figcaption><small>청동</small><h3>벽 고정용 연결구</h3><span class="model">VSH · SP4978GV ↗</span></figcaption></figure>
-      </a></li>
-    </ul>
+<section class="work-section" id="components" aria-labelledby="parts-title">
+  <div class="wrap section" id="parts">
+    <div class="work-heading"><h2 id="parts-title">주요 적용 분야</h2><p>제작할 부품의 분야를 선택해 도면 검토 항목을 확인하세요.</p></div>
+    <fieldset class="work-selector">
+      <legend class="visually-hidden">부품 분야 선택</legend>
+      <input class="work-choice visually-hidden" type="radio" name="work-family" id="pick-tap" aria-controls="sample-tap" checked>
+      <label class="work-label" for="pick-tap">수전<span aria-hidden="true">↗</span></label>
+      <figure class="work-sample" id="sample-tap">
+        <div class="work-photo"><img src="assets/products/tap-body.webp" alt="혼합 수전의 황동 몸체와 밸브, 연결 호스" loading="lazy"></div>
+        <figcaption><h3>혼합 수전 조립체</h3><p>몸체와 연결부를 도면에 맞춰 주조·가공합니다. 조립까지 의뢰할 때는 연결부의 수압 검사 조건을 함께 정합니다.</p><a href="https://brassland.com/industries/plumbing-water-fittings/">참고 사진 · Brassland ↗</a></figcaption>
+      </figure>
+      <input class="work-choice visually-hidden" type="radio" name="work-family" id="pick-valve" aria-controls="sample-valve">
+      <label class="work-label" for="pick-valve">밸브<span aria-hidden="true">↗</span></label>
+      <figure class="work-sample" id="sample-valve">
+        <div class="work-photo"><img src="assets/products/check-valve.webp" alt="암나사 연결부와 상부 덮개가 있는 황동 체크 밸브" loading="lazy"></div>
+        <figcaption><h3>황동 체크 밸브</h3><p>몸체와 덮개가 맞닿는 면, 배관에 물리는 나사를 가공합니다. 조립 상태와 누수 판정 기준은 발주 전에 협의합니다.</p><a href="https://www.brassbronzecasting.com/sale-11400940-professional-brass-core-brass-swing-check-valve-cw617-cw602-1-2-4-inch.html">참고 사진 · Tianshen ↗</a></figcaption>
+      </figure>
+      <input class="work-choice visually-hidden" type="radio" name="work-family" id="pick-electrical" aria-controls="sample-electrical">
+      <label class="work-label" for="pick-electrical">전기부품<span aria-hidden="true">↗</span></label>
+      <figure class="work-sample" id="sample-electrical">
+        <div class="work-photo"><img src="assets/products/threaded-insert.webp" alt="바깥면에 요철이 있고 안쪽에 나사가 난 황동 인서트" loading="lazy"></div>
+        <figcaption><h3>황동 나사 인서트</h3><p>전기 설비에 조립할 금속 부품은 지정 소재와 체결 치수부터 확인합니다. 고객사 도면을 바탕으로 가공 범위를 검토합니다.</p><a href="https://brassland.com/industries/electronics-pcb/">참고 사진 · Brassland ↗</a></figcaption>
+      </figure>
+      <input class="work-choice visually-hidden" type="radio" name="work-family" id="pick-meter" aria-controls="sample-meter">
+      <label class="work-label" for="pick-meter">수도미터<span aria-hidden="true">↗</span></label>
+      <figure class="work-sample" id="sample-meter">
+        <div class="work-photo"><img src="assets/products/meter-body.webp" alt="상단에 계량부 장착구와 양쪽에 배관 연결부가 있는 청동 몸체" loading="lazy"></div>
+        <figcaption><h3>청동 계량기 몸체</h3><p>계량부가 들어갈 자리와 양쪽 배관 연결 치수를 확인합니다. 몸체 주조와 연결부 가공 범위를 도면에 맞춥니다.</p><a href="https://www.brassbronzecasting.com/sale-11410277-portable-bronze-water-meter-body-cold-water-flow-meter-nsf61-certificate.html">참고 사진 · Tianshen ↗</a></figcaption>
+      </figure>
+    </fieldset>
   </div>
 </section>
 <dialog aria-labelledby="sample-title" id="sample-view">
@@ -123,15 +128,7 @@
   <img alt="" class="viewer-photo"/>
   <div class="viewer-copy"><h3 id="sample-title"></h3><p id="sample-description"></p><a class="button brass" href="#contact" id="sample-inquiry">이 공정 문의하기</a></div>
 </dialog>
-<section class="application-band" id="parts" aria-labelledby="parts-title"><div class="wrap section split">
-  <div><p class="eyebrow"><i></i> APPLICATIONS</p><h2 id="parts-title">주요 적용 분야</h2><p>수전·밸브·전기부품·수도미터에 들어가는 황동·실리콘청동 부품을 제작합니다. 품목에 따라 필요한 소재와 가공 범위를 확인할 수 있습니다.</p></div>
-  <div class="application-list">
-    <details open><summary>수전 부품</summary><p>수전 몸체와 연결 부품을 제작합니다. 고객사의 조립 방식에 맞춰 가공할 면과 부속 범위를 정합니다.</p></details>
-    <details><summary>밸브 부품</summary><p>배관에 연결되는 밸브 부품은 나사 규격과 연결부 치수를 기준으로 주조·가공 범위를 검토합니다.</p></details>
-    <details><summary>전기부품</summary><p>전기 설비에 들어가는 금속 부품은 도면에서 지정 소재와 체결부 치수를 확인합니다. 필요한 주조와 CNC 정밀가공 범위를 함께 검토합니다.</p></details>
-    <details><summary>수도미터 부품</summary><p>계량기 제조사의 도면을 기준으로 연결 치수, 가공 부위, 필요한 수량을 확인합니다.</p></details>
-  </div>
-</div></section>
+
 <section class="wrap section about" id="about"><div><p class="eyebrow dark"><i></i> DUO INDUSTRY</p><h2>인천에서 이어온<br/> 황동·청동 제조</h2><p>두오산업은 인천 경서동에서 황동과 실리콘청동을 주조하고 가공합니다. 고객사는 부품에 필요한 주조, CNC 정밀가공, 조립을 한 곳에 의뢰할 수 있습니다.</p><p>전기·전력 설비나 산업 플랜트에 쓰일 부품은 사용 조건과 도면을 바탕으로 제작 가능 범위를 검토합니다.</p></div><img alt="황동·청동 소재를 표현한 AI 예시 이미지" loading="lazy" src="assets/alloy-range.webp"/></section>
 <section class="contact" id="contact"><div class="wrap contact-inner">
   <div><p class="eyebrow dark"><i></i> CONTACT</p><h2>부품 제작 상담</h2><p>도면이나 샘플 사진과 함께 소재, 예상 수량, 희망 납기를 알려주세요. 필요한 공정부터 검토하겠습니다.</p></div>
