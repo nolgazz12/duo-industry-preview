@@ -16,6 +16,9 @@ function updateToggle() {
   toggle.querySelector('img').src = video.paused ? 'assets/vendor/lucide-play.svg' : 'assets/vendor/lucide-pause.svg';
 }
 const hasFilm = video.hasAttribute('src') || Boolean(video.querySelector('source[src]'));
+function updateFilmBackground() {
+  film.classList.toggle('show-products', !hasFilm || Boolean(video.error) || (video.paused && autoplayBlocked));
+}
 async function startVideo() {
   if (!hasFilm || playPending || video.error) return;
   playPending = true;
@@ -26,10 +29,12 @@ async function startVideo() {
   } finally {
     playPending = false;
     updateToggle();
+    updateFilmBackground();
   }
 }
 function showPlaybackControl() {
   toggle.hidden = !hasFilm || video.readyState < 1 || Boolean(video.error);
+  updateFilmBackground();
   updateToggle();
 }
 video.addEventListener('loadedmetadata', showPlaybackControl);
