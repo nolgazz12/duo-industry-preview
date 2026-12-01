@@ -81,6 +81,16 @@ button[hidden] { display: none; }
   background: linear-gradient(90deg, #101010 var(--solid-edge), rgb(16 16 16 / 89%) calc(var(--solid-edge) + 6%), rgb(16 16 16 / 50%) calc(var(--solid-edge) + 18%), rgb(16 16 16 / 12%) calc(var(--solid-edge) + 31%), transparent calc(var(--solid-edge) + 43%)), linear-gradient(180deg,#101010ed, transparent 24%, transparent 65%, #101010b3);
   pointer-events: none;
 }
+.intro-film::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(6rem, 24%, 16rem);
+  background: linear-gradient(to bottom, transparent, rgb(16 16 16 / 45%) 44%, var(--black) 98%);
+  pointer-events: none;
+  z-index: 1;
+}
+.film-copy, .film-tools { z-index: 2; }
 .film-copy { position: absolute; inset: auto 0 clamp(7.5rem, 16svh, 11rem); }
 .film-mark { display: inline-flex; align-items: center; gap: .21em; max-width: 100%; font-size: clamp(2.75rem, 1.85rem + 4.35vw, 6rem); font-weight: 735; line-height: 1.04; letter-spacing: -.04em; transform-origin: 10% 80%; --wipe: -33%; mask-image: linear-gradient(105deg,transparent var(--wipe),black calc(var(--wipe) + 32%)); }
 .film-mark img { width: 1.22em; flex: none; }
