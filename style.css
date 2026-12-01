@@ -75,7 +75,7 @@ button[hidden] { display: none; }
 .intro-film video, .film-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
 .intro-film video { object-fit: cover; object-position: 65% center; }
 .intro-film.show-products video { visibility: hidden; }
-.intro-film.show-products { background: #1b1b19 url("assets/a-pour-framed.webp") 65% center / cover no-repeat; }
+.intro-film.show-products { background: #1b1b19 url("assets/pour-level-cut.webp") 65% center / cover no-repeat; }
 .film-shade {
   --solid-edge: 17%;
   background: linear-gradient(90deg, #101010 var(--solid-edge), rgb(16 16 16 / 89%) calc(var(--solid-edge) + 6%), rgb(16 16 16 / 50%) calc(var(--solid-edge) + 18%), rgb(16 16 16 / 12%) calc(var(--solid-edge) + 31%), transparent calc(var(--solid-edge) + 43%)), linear-gradient(180deg,#101010ed, transparent 24%, transparent 65%, #101010b3);
@@ -233,9 +233,9 @@ body:has(#sample-view[open]) { overflow: hidden; }
   .intro-film video, .intro-film.show-products::before {
     position: absolute; inset: 12% 0 auto; width: 100%; height: auto; aspect-ratio: 16 / 9;
     object-fit: contain; object-position: center;
-    mask-image: linear-gradient(to bottom,transparent,black 13%,black 80%,transparent);
+    mask-image: linear-gradient(to bottom,transparent,black 13%);
   }
-  .intro-film.show-products::before { content: ""; background: url("assets/a-pour-framed.webp") center / contain no-repeat; }
+  .intro-film.show-products::before { content: ""; background: url("assets/pour-level-cut.webp") center / contain no-repeat; }
   .film-shade { background: linear-gradient(to bottom,#10101070,transparent 22%,transparent 49%,#101010ab 88%); }
 }
 
