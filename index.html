@@ -9,7 +9,7 @@
 <title>두오산업 | 황동·청동 부품 제조</title>
 <link rel="icon" type="image/svg+xml" href="assets/duo-mark.svg"/>
 
-<link href="style.css" rel="stylesheet"/>
+<link href="style.css?v=brass-2" rel="stylesheet"/>
 <script defer="" src="assets/vendor/swiper-element-12.0.3.min.js"></script>
 <script defer src="assets/vendor/gsap.min.js"></script>
 <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
@@ -21,7 +21,7 @@
 <div class="wrap bar">
 <a aria-label="두오산업 첫 화면" class="brand" href="#main"><img src="assets/duo-mark.svg" alt=""/><span>두오산업<small>DUO INDUSTRY</small></span></a>
 <nav aria-label="주요 메뉴" id="navigation"><a href="#process">제조 공정</a><a href="#quality">검사·납품</a><a href="#components">부품 예시</a><a href="#parts">적용 분야</a><a href="#about">회사 소개</a></nav>
-<a class="header-cta" href="#contact"><img alt="" src="assets/vendor/lucide-phone.svg"/>제작 상담</a>
+<a class="header-cta" href="#contact"><img alt="" src="assets/vendor/lucide-phone.svg"/><span>제작 상담</span></a>
 <button aria-controls="navigation" aria-expanded="false" aria-label="메뉴 열기" class="menu"><img alt="" src="assets/vendor/lucide-menu.svg"/></button>
 </div>
 </header>
@@ -44,8 +44,7 @@
   <div class="intro-reveal">
     <div class="wrap intro-layout">
       <div class="intro-heading">
-        <p class="eyebrow"><i></i> MANUFACTURING PROCESS</p>
-        <h2>황동·청동 부품,<br/>주조부터 조립까지.</h2>
+        <h2>황동·청동 부품,<br/><span>주조부터 조립까지.</span></h2>
       </div>
       <div class="intro-detail">
         <p>수전·밸브·수도미터에 쓰이는 부품을<br/>고객사의 도면에 맞춰 제작합니다.</p>
@@ -54,15 +53,13 @@
     </div>
   </div>
 </section>
-<div class="process-strip"><div aria-label="공정 바로가기" class="wrap strip-inner">
-<a data-step="0" href="#process"><img alt="" src="assets/vendor/lucide-factory.svg"/><span><small>CASTING</small><strong>황동·청동 주조</strong></span><i></i></a>
-<a data-step="1" href="#process"><img alt="" src="assets/vendor/lucide-settings-2.svg"/><span><small>MACHINING</small><strong>CNC 정밀가공</strong></span><i></i></a>
-<a data-step="2" href="#process"><img alt="" src="assets/vendor/lucide-component.svg"/><span><small>ASSEMBLY</small><strong>부품 조립</strong></span><i></i></a>
-</div></div>
 <section class="wrap section" id="process" aria-labelledby="process-title">
-  <p class="eyebrow dark"><i></i> MANUFACTURING PROCESS</p>
   <div class="section-head">
-    <div><h2 id="process-title">도면에서 조립까지</h2><p class="section-lead">도면이나 샘플을 보고 필요한 소재와 수량을 확인합니다. 주조품으로 받을지, 가공과 조립까지 맡길지 이때 정합니다.</p></div>
+    <h2 id="process-title">제조 공정</h2>
+    <p class="section-lead">도면이나 샘플을 보고 필요한 소재와 수량을 확인합니다. 주조품으로 받을지, 가공과 조립까지 맡길지 이때 정합니다.</p>
+  </div>
+  <div class="process-navigation">
+    <div aria-label="공정 선택" role="group" class="step-buttons"><button aria-pressed="true" data-step="0">주조</button><button aria-pressed="false" data-step="1">정밀가공</button><button aria-pressed="false" data-step="2">조립</button></div>
     <div class="pager"><button aria-label="이전 공정" id="previous"><img alt="" src="assets/vendor/lucide-chevron-left.svg"/></button><button aria-label="다음 공정" id="next"><img alt="" src="assets/vendor/lucide-chevron-right.svg"/></button></div>
   </div>
   <swiper-container aria-label="공정별 설명과 사진" id="process-slides" init="false">
@@ -79,13 +76,12 @@
       <div class="process-copy"><small>ASSEMBLY</small><h3>부품 조립</h3><p>고객사의 다음 생산 단계에 맞춰 필요한 부품을 조립합니다. 함께 결합할 부속과 납품 시 조립 상태를 정합니다.</p><dl><dt>검토 항목</dt><dd>상대 부품 · 조립 범위 · 납품 상태</dd></dl></div>
     </article></swiper-slide>
   </swiper-container>
-  <div aria-label="공정 선택" class="step-buttons"><button aria-pressed="true" data-step="0">주조</button><button aria-pressed="false" data-step="1">정밀가공</button><button aria-pressed="false" data-step="2">조립</button></div>
 </section>
 <section class="quality-section" id="quality" aria-labelledby="quality-title">
   <div class="wrap section quality-layout">
     <div class="quality-intro">
       <p class="eyebrow dark"><i></i> QUALITY &amp; DELIVERY</p>
-      <h2 id="quality-title">검사 기준과<br/>납품 조건</h2>
+      <h2 id="quality-title">검사 기준과<br/> 납품 조건</h2>
       <p>같은 도면이라도 어디를 검사하고 어떤 상태로 납품할지는 달라집니다. 발주 전에 아래 항목을 함께 정합니다.</p>
     </div>
     <ol class="quality-steps">
@@ -134,7 +130,7 @@
     <details><summary>수도미터 부품</summary><p>계량기 제조사의 도면을 기준으로 연결 치수, 가공 부위, 필요한 수량을 확인합니다.</p></details>
   </div>
 </div></section>
-<section class="wrap section about" id="about"><div><p class="eyebrow dark"><i></i> DUO INDUSTRY</p><h2>인천에서 이어온<br/>황동·청동 제조</h2><p>두오산업은 인천 서구에서 황동과 실리콘청동을 주조하고 가공합니다. 고객사는 부품에 필요한 주조, CNC 정밀가공, 조립을 한 곳에 의뢰할 수 있습니다.</p><p>전기·전력 설비나 산업 플랜트에 쓰일 부품은 사용 조건과 도면을 바탕으로 제작 가능 범위를 검토합니다.</p></div><img alt="황동·청동 소재를 표현한 AI 예시 이미지" loading="lazy" src="assets/alloy-range.webp"/></section>
+<section class="wrap section about" id="about"><div><p class="eyebrow dark"><i></i> DUO INDUSTRY</p><h2>인천에서 이어온<br/> 황동·청동 제조</h2><p>두오산업은 인천 서구에서 황동과 실리콘청동을 주조하고 가공합니다. 고객사는 부품에 필요한 주조, CNC 정밀가공, 조립을 한 곳에 의뢰할 수 있습니다.</p><p>전기·전력 설비나 산업 플랜트에 쓰일 부품은 사용 조건과 도면을 바탕으로 제작 가능 범위를 검토합니다.</p></div><img alt="황동·청동 소재를 표현한 AI 예시 이미지" loading="lazy" src="assets/alloy-range.webp"/></section>
 <section class="contact" id="contact"><div class="wrap contact-inner">
   <div><p class="eyebrow dark"><i></i> CONTACT</p><h2>부품 제작 상담</h2><p>도면이나 샘플 사진과 함께 소재, 예상 수량, 희망 납기를 알려주세요. 필요한 공정부터 검토하겠습니다.</p></div>
   <address><a href="tel:0325666890"><img alt="" src="assets/vendor/lucide-phone.svg"/>032-566-6890</a><a href="mailto:woduq5243@naver.com"><img alt="" src="assets/vendor/lucide-mail.svg"/>woduq5243@naver.com</a><p>인천광역시 서구 사렴로21번길 20 (경서동)</p></address>
