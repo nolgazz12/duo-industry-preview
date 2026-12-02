@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두오산업 | 시안 2안</title>
+<link rel="icon" type="image/svg+xml" href="assets/duo-mark.svg">
+<script defer src="assets/vendor/gsap.min.js"></script>
+<script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+<style>
+@font-face{font-family:Pretendard;src:url(assets/vendor/PretendardVariable.woff2) format("woff2-variations");font-weight:45 920;font-display:swap}
+:root{--accent:#F27100;--ink:#111;--gray:#5c5c5c;--line:#E3DFD8;--paper:#F4F1EC;--pad:clamp(20px,5.5vw,120px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px}
+
+.gnb{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.gnb.line{border-color:var(--line)}
+.gnb-bar{height:80px;display:flex;align-items:center;gap:40px;padding:0 var(--pad)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.brand img{width:42px}
+.brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--gray)}
+.gnb nav{display:flex;gap:clamp(24px,3.5vw,60px);margin:0 auto;font-weight:600;font-size:16px}
+.gnb nav a:hover{color:var(--accent)}
+.gnb-cta{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px}
+.gnb-cta::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.gnb .menu{display:none;background:none;border:0;font-size:26px;margin-left:auto;cursor:pointer}
+
+/* hero */
+.hero{padding:clamp(48px,7vw,110px) var(--pad) 0}
+.hero-top{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--accent);margin-bottom:24px}
+.hero h1{font-size:clamp(40px,5.2vw,100px);font-weight:700;line-height:1.2;letter-spacing:-.045em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:block}
+.hero-top p{font-size:clamp(16px,1.15vw,20px);line-height:1.7;color:var(--gray);max-width:26em}
+.hero-film{height:170vh;margin:0 calc(var(--pad)*-1)}
+.hero-film-sticky{position:sticky;top:80px;height:calc(100vh - 80px);display:grid;place-items:center;overflow:hidden}
+.hero-film-box{position:relative;width:calc(100% - var(--pad)*2);height:72%;border-radius:32px;overflow:hidden;}
+.hero-film-box video{width:100%;height:100%;object-fit:cover}
+.hero-film-box figcaption{position:absolute;left:clamp(20px,3vw,48px);bottom:clamp(20px,3vw,44px);color:#fff;font-size:clamp(22px,2.2vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.35;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.scroll-badge{position:absolute;right:clamp(20px,3vw,48px);bottom:clamp(20px,3vw,44px);width:110px;height:110px;color:#fff;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* applications accordion */
+.section{padding:clamp(90px,10vw,170px) var(--pad)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.h-xl{font-size:clamp(34px,3.4vw,64px);font-weight:700;line-height:1.3;letter-spacing:-.04em}
+.head p{color:var(--gray);font-size:17px;line-height:1.7;max-width:30em}
+.acc{display:flex;gap:14px;height:clamp(420px,40vw,620px)}
+.acc .pn{position:relative;flex:1;cursor:pointer;border-radius:24px;overflow:hidden;background:var(--paper);transition:flex .6s cubic-bezier(.6,0,.2,1);isolation:isolate;color:#fff}
+.acc .pn.on{flex:3.2}
+.acc .pn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.acc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.06);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.acc .pn.on img{transform:scale(1)}
+.acc .pn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.7))}
+.acc .n{position:absolute;top:28px;left:28px;font-size:15px;font-weight:700;background:rgba(0,0,0,.35);border-radius:999px;padding:6px 14px}
+.acc .t{position:absolute;left:28px;right:28px;bottom:28px}
+.acc h3{font-size:clamp(22px,2vw,36px);font-weight:700;white-space:nowrap}
+.acc p{font-size:16px;line-height:1.6;opacity:0;max-height:0;transition:opacity .4s,max-height .4s;margin-top:8px}
+.acc .pn.on p{opacity:.9;max-height:80px;transition-delay:.25s}
+.acc-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:15px;font-weight:700;background:#fff;color:var(--ink);border-radius:999px;padding:10px 18px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .4s,transform .4s,visibility .4s}
+.acc .pn:not(.on) .acc-link{position:absolute}
+.acc .pn.on .acc-link{opacity:1;visibility:visible;transform:none;transition-delay:.3s}
+.acc-link:hover{background:var(--accent);color:#fff}
+
+/* marquee band */
+.band{background:var(--accent);color:#fff;overflow:hidden;padding:clamp(28px,3vw,48px) 0}
+.band.paused .band-track{animation-play-state:paused}
+.band-track{display:flex;align-items:center;gap:40px;white-space:nowrap;width:max-content;animation:marquee 26s linear infinite}
+.band-track span{font-size:clamp(48px,6vw,120px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.band-track img{width:clamp(56px,6vw,110px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #fff}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* process rows */
+.process{background:var(--paper)}
+.steps{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,6vw,110px);border-top:1px solid var(--ink);padding-top:clamp(40px,4vw,64px)}
+.steps-media{position:sticky;top:120px;height:calc(100vh - 180px);max-height:680px;border-radius:24px;overflow:hidden;background:#222}
+.steps-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.steps-media img.on{opacity:1;transform:scale(1)}
+.steps-count{position:absolute;left:28px;bottom:24px;color:#fff;font-size:15px;font-weight:700;letter-spacing:.08em;display:flex;align-items:center;gap:14px;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.steps-count b{font-size:44px;font-weight:600;letter-spacing:-.04em;color:var(--accent);text-shadow:none}
+.steps-count i{width:80px;height:2px;background:rgba(255,255,255,.4);position:relative}
+.steps-count i::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--s,1)/3*100%);background:#fff;transition:width .6s}
+.steps-list{list-style:none}
+.step{min-height:72vh;display:flex;flex-direction:column;justify-content:center;padding:32px 0;opacity:.28;transition:opacity .6s}
+.step.on{opacity:1}
+.step .num{font-size:clamp(56px,5vw,96px);font-weight:200;color:var(--accent);letter-spacing:-.05em;line-height:1}
+.step h3{font-size:clamp(28px,2.4vw,44px);font-weight:700;letter-spacing:-.035em;margin:20px 0 16px}
+.step h3 small{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--gray);margin-bottom:10px}
+.step p{color:var(--gray);font-size:18px;line-height:1.75;max-width:26em}
+.step dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.step dd{font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px}
+.step>img{display:none}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.stats div{padding:40px 28px 0 0;border-right:1px solid var(--line);margin-right:28px}
+.stats div:last-child{border:0}
+.stats strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(52px,5vw,96px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.stats strong em{font-style:normal;font-size:.4em;color:var(--accent);margin-left:4px}
+.stats small{display:block;margin-top:16px;font-size:16px;color:var(--gray);line-height:1.5}
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,120px);align-items:center;margin-bottom:clamp(64px,7vw,110px)}
+.about-split img{border-radius:24px;aspect-ratio:5/4;object-fit:cover;width:100%}
+.about-split p{color:var(--gray);font-size:18px;line-height:1.8;margin-top:28px}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;border-radius:32px;margin:0 var(--pad) clamp(60px,6vw,100px);padding:clamp(48px,6vw,100px);display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end}
+.contact h2{font-size:clamp(40px,5vw,96px);font-weight:700;letter-spacing:-.045em;line-height:1.15}
+.contact h2 em{font-style:normal;color:var(--accent)}
+.contact ul{list-style:none;border-top:1px solid #333}
+.contact li a,.contact li span{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid #333;font-size:clamp(18px,1.5vw,24px);font-weight:600}
+.contact li small{font-size:14px;color:#999;font-weight:500}
+.contact li a:hover{color:var(--accent)}
+.contact .inquiry-types{border-top:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.inquiry-types li{font-size:15px;font-weight:600;border:1px solid #3a3a3a;border-radius:999px;padding:9px 16px;color:#ddd}
+.inquiry-label{margin-top:32px;font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--accent)}
+.contact .inquiry-types{margin-top:14px}
+.why{margin-top:clamp(64px,7vw,110px);padding-top:40px;border-top:1px solid var(--ink)}
+.why-title{margin-bottom:28px;font-size:clamp(22px,1.8vw,30px);font-weight:700;letter-spacing:-.03em}
+.why ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.why li{background:var(--paper);border-radius:20px;padding:28px 24px;font-size:18px;font-weight:600;line-height:1.5;letter-spacing:-.02em;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:background .3s,color .3s}
+.why li:hover{background:var(--ink);color:#fff}
+.why li b{color:var(--accent);font-size:14px}
+.contact-note{color:#aaa;font-size:16px;line-height:1.7;margin-top:20px;max-width:32em}
+.visit{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(32px,5vw,96px);align-items:center;padding:0 var(--pad) clamp(80px,8vw,140px)}
+.visit address{font-style:normal;font-size:clamp(20px,1.6vw,26px);font-weight:600;line-height:1.6;margin-top:24px}
+.visit address small{display:block;font-size:15px;font-weight:500;color:var(--gray)}
+.visit-links{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:8px}
+.map-link{font-weight:600;font-size:16px;border-bottom:1px solid currentColor}
+.map-link:hover{color:var(--accent)}
+.visit-map{width:100%;height:clamp(320px,32vw,460px);border:0;border-radius:24px;background:#242320}
+.big-btn{display:inline-flex;align-items:center;gap:16px;margin-top:40px;background:var(--accent);color:#fff;border-radius:999px;padding:8px 8px 8px 30px;font-weight:700;font-size:18px}
+.big-btn i{width:52px;height:52px;border-radius:50%;background:#fff;color:var(--accent);display:grid;place-items:center;font-style:normal;font-size:20px;transition:transform .25s}
+.big-btn:hover i{transform:rotate(-45deg)}
+
+footer{padding:0 var(--pad) 48px;color:var(--gray);font-size:14px;line-height:1.9;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer strong{color:var(--ink)}
+
+@media (max-width:900px){
+  .gnb nav,.gnb-cta{display:none}.gnb .menu{display:block}
+  .gnb.open nav{display:flex;flex-direction:column;gap:0;position:absolute;top:80px;left:0;right:0;background:#fff;padding:8px var(--pad) 20px;border-bottom:1px solid var(--line)}
+  .gnb.open nav a{padding:14px 0}
+  .hero-top,.about-split,.contact,.visit,.why ol{grid-template-columns:1fr}
+  .why li{min-height:0}
+  .acc{flex-direction:column;height:auto}
+  .acc h3{font-size:24px}
+  .steps{grid-template-columns:1fr}.steps-media{display:none}
+  .step{min-height:0;opacity:1;padding:36px 0;border-bottom:1px solid var(--line)}
+  .step>img{display:block;order:-1;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-bottom:24px}
+  .acc .pn{height:110px;flex:none}.acc .pn.on{height:400px;flex:none}
+  .acc .pn:not(.on) .n{display:none}
+  .stats{grid-template-columns:1fr 1fr;row-gap:32px}.stats div:nth-child(2){border:0}
+  .scroll-badge{width:76px;height:76px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}
+  .hero-film{height:auto;margin:0}.hero-film-sticky{position:static;height:auto}.hero-film-box{width:100%;height:auto;aspect-ratio:16/9}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="gnb" id="gnb">
+  <div class="gnb-bar">
+    <a class="brand" href="#main"><img src="assets/duo-mark.svg" alt=""><span>두오산업<small>DUO INDUSTRY</small></span></a>
+    <nav id="nav"><a href="#apps">적용 분야</a><a href="#process">제조 공정</a><a href="#about">회사 소개</a><a href="#visit">오시는 길</a></nav>
+    <a class="gnb-cta" href="#contact">제작 상담</a>
+    <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="메뉴">☰</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-top">
+    <div><p class="eyebrow">BRASS · BRONZE SINCE 1996</p>
+      <h1 id="hero-title"><span class="ln"><span>주조는 정확하게,</span></span><span class="ln"><span>부품은 <em>오래가게.</em></span></span></h1></div>
+    <p class="hero-lead">1996년 설립, 30년 이상의 제조 경험과 기술력을 갖춘 황동·청동 전문 제조기업입니다. 중력주조부터 CNC 정밀가공, 기계가공, 조립까지 자체 생산합니다.</p>
+  </div>
+  <div class="hero-film" id="film">
+    <div class="hero-film-sticky">
+      <figure class="hero-film-box" id="filmBox">
+        <video autoplay muted loop playsinline poster="assets/pour-level-cut.webp" src="assets/pour-level-cut.mp4" aria-label="흐르는 쇳물과 황동 부품 가공 영상"></video>
+        <figcaption>쇳물에서 완성품까지,<br>한 곳에서.</figcaption>
+        <svg class="scroll-badge" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="c" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-size="10.5" font-weight="700" letter-spacing="3" fill="currentColor"><textPath href="#c">SCROLL DOWN · DUO INDUSTRY · </textPath></text><path d="M50 38v22m-8-8 8 8 8-8" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="apps" aria-labelledby="a-title">
+  <div class="head"><h2 class="h-xl" id="a-title">황동·청동 부품이<br>쓰이는 곳</h2><p>네 가지 제품군에 들어가는 부품을 만듭니다. 이미지는 적용 예시이며, 실제 제작 범위는 도면에 맞춰 정합니다.</p></div>
+  <div class="acc" id="acc">
+    <div class="pn on" tabindex="0" role="button" aria-expanded="true"><img src="assets/v2/app-valve.webp" alt="황동 밸브" loading="lazy"><span class="n">01</span><div class="t"><h3>밸브</h3><p>황동 밸브 몸체와 유체 제어 부품</p><a class="acc-link" href="#contact" tabindex="0">밸브 부품 문의 →</a></div></div>
+    <div class="pn" tabindex="0" role="button" aria-expanded="false"><img src="assets/v2/app-faucet.webp" alt="황동 수전" loading="lazy"><span class="n">02</span><div class="t"><h3>수전</h3><p>황동 수전 몸체와 수도 연결 부품</p><a class="acc-link" href="#contact" tabindex="-1">수전 부품 문의 →</a></div></div>
+    <div class="pn" tabindex="0" role="button" aria-expanded="false"><img src="assets/v2/app-terminal.webp" alt="황동 전기 단자" loading="lazy"><span class="n">03</span><div class="t"><h3>전기부품</h3><p>황동 전기 단자와 커넥터</p><a class="acc-link" href="#contact" tabindex="-1">전기부품 부품 문의 →</a></div></div>
+    <div class="pn" tabindex="0" role="button" aria-expanded="false"><img src="assets/v2/app-meter.webp" alt="황동 수도미터" loading="lazy"><span class="n">04</span><div class="t"><h3>수도미터</h3><p>수도 계량기 몸체와 배관 연결 부품</p><a class="acc-link" href="#contact" tabindex="-1">수도미터 부품 문의 →</a></div></div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="band-track">
+  <span>Precision in Brass</span><img src="assets/v2/badge-coupling.webp" alt=""><span>Since 1996</span><img src="assets/v2/app-valve.webp" alt="">
+  <span>Precision in Brass</span><img src="assets/v2/badge-coupling.webp" alt=""><span>Since 1996</span><img src="assets/v2/app-valve.webp" alt="">
+</div></div>
+
+<section class="section process" id="process" aria-labelledby="pr-title">
+  <div class="head"><h2 class="h-xl" id="pr-title">각 공정을 따로<br>맡기지 않아도 됩니다</h2><p>단순 부품 생산뿐 아니라 주조부터 후가공, 조립까지 이어지는 공정을 일괄로 대응합니다. 공정 간 연계로 품질을 안정적으로 관리합니다.</p></div>
+  <div class="steps">
+    <div class="steps-media" id="stepsMedia" aria-hidden="true"><img src="assets/v2/proc-casting.webp" alt="" class="on" loading="lazy"><img src="assets/v2/proc-machining.webp" alt="" loading="lazy"><img src="assets/v2/proc-assembly.webp" alt="" loading="lazy"><div class="steps-count"><b id="stepNo">01</b><i></i>/ 03</div></div>
+    <ol class="steps-list">
+      <li class="step on"><img src="assets/v2/proc-casting.webp" alt="래들에서 쇳물을 금형에 붓는 주조 예시" loading="lazy"><span class="num">01</span><h3><small>CASTING</small>황동·실리콘청동 주조</h3><p>전기로에서 녹인 황동과 실리콘청동을 금형에 부어 중력주조로 부품의 몸체를 만듭니다. 다음 공정에서 가공할 면을 도면에서 먼저 확인합니다.</p><dl><dt class="sr">검토 항목</dt><dd>지정 소재</dd><dd>예상 수량</dd><dd>후가공 범위</dd></dl></li>
+      <li class="step"><img src="assets/v2/proc-machining.webp" alt="CNC 선반으로 황동 봉재를 깎는 예시" loading="lazy"><span class="num">02</span><h3><small>MACHINING</small>CNC 정밀가공 · 기계가공</h3><p>나사가 물리는 곳과 다른 부품이 맞닿는 면을 도면에 맞춰 CNC로 정밀가공하고, 그 밖의 각종 기계가공도 함께 맡습니다. 조립에 영향을 주는 치수와 허용 공차를 확인합니다.</p><dl><dt class="sr">검토 항목</dt><dd>나사 규격</dd><dd>결합 치수</dd><dd>공차</dd></dl></li>
+      <li class="step"><img src="assets/v2/proc-assembly.webp" alt="밸브 몸체를 조립하고 압력계로 검사하는 예시" loading="lazy"><span class="num">03</span><h3><small>ASSEMBLY &amp; TESTING</small>조립·수압 검사</h3><p>도면에 맞춰 몸체와 부속을 조립합니다. 수전·밸브 조립품은 고객사와 정한 압력으로 물을 가해 연결부의 누수를 확인합니다.</p><dl><dt class="sr">검토 항목</dt><dd>조립 범위</dd><dd>시험 압력</dd><dd>누수 판정 기준</dd></dl></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="about" aria-labelledby="ab-title">
+  <div class="about-split">
+    <div><p class="eyebrow">ABOUT DUO</p><h2 class="h-xl" id="ab-title">1996년부터 이어온<br>황동·청동 중력주조</h2>
+      <p>두오산업은 황동·청동 중력주조를 기반으로 CNC 정밀가공, 기계가공 및 제품 조립까지 자체 생산 역량을 갖추고 있습니다.</p>
+      <p>오랜 제조 경험과 자체 생산 역량을 바탕으로 고객사의 다양한 생산 요구에 대응하겠습니다.</p></div>
+    <img src="assets/v2/about-parts.webp" alt="황동·청동 부품의 주물 표면과 가공면 예시" loading="lazy">
+  </div>
+  <div class="stats">
+    <div><strong><span class="sr">1996</span><span class="count" data-to="1996" aria-hidden="true">1996</span></strong><small>설립 연도</small></div>
+    <div><strong><span class="sr">30년 이상</span><span class="count" data-to="30" aria-hidden="true">30</span><em aria-hidden="true">년+</em></strong><small>황동·청동 제조 경력</small></div>
+    <div><strong><span class="sr">3공정</span><span class="count" data-to="3" aria-hidden="true">3</span><em aria-hidden="true">공정</em></strong><small>주조 · 가공 · 조립 일괄</small></div>
+    <div><strong><span class="sr">4분야</span><span class="count" data-to="4" aria-hidden="true">4</span><em aria-hidden="true">분야</em></strong><small>수전 · 밸브 · 전기부품 · 수도미터</small></div>
+  </div>
+  <div class="why">
+    <h3 class="why-title">두오산업의 경쟁력</h3>
+    <ol>
+      <li><b>01</b>1996년 설립, 축적된 제조 경험과 기술력</li>
+      <li><b>02</b>황동·청동 중력주조 전문 생산</li>
+      <li><b>03</b>주조부터 가공 및 조립까지 원스톱 생산</li>
+      <li><b>04</b>다양한 산업 분야의 부품 생산 대응</li>
+      <li><b>05</b>공정 간 연계를 통한 안정적인 품질 관리</li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="c-title">
+  <div><h2 id="c-title">도면을 보내주시면<br><em>범위부터</em> 함께<br>정하겠습니다.</h2>
+    <p class="inquiry-label">이런 업체와 협력하고 싶습니다</p>
+    <ul class="inquiry-types">
+      <li>황동·청동 주조 제품 제작이 필요한 업체</li>
+      <li>기존 주조 제품의 CNC 가공 외주가 필요한 업체</li>
+      <li>주조부터 가공, 조립까지 일괄 생산을 원하는 업체</li>
+      <li>신규 제품 개발 및 OEM 생산 협력업체를 찾는 업체</li>
+    </ul>
+    <p class="contact-note">신규 제작 및 외주 생산, OEM 관련 문의를 언제든 환영합니다. 도면이나 샘플 사진과 함께 예상 수량과 희망 납기를 알려주세요.</p>
+    <a class="big-btn" href="mailto:woduq5243@naver.com?subject=황동·청동%20부품%20견적%20문의&amp;body=회사명·담당자%3A%20%0D%0A회신%20연락처%3A%20%0D%0A품명·용도%3A%20%0D%0A소재%3A%20%0D%0A예상%20수량%3A%20%0D%0A요청%20공정%20(주조·가공·조립·수압%20검사)%3A%20%0D%0A희망%20납기%3A%20%0D%0A%0D%0A도면이나%20샘플%20사진을%20첨부해%20주세요.">견적 문의 메일 작성 <i>→</i></a></div>
+  <ul>
+    <li><a href="tel:01073540206"><small>담당자 이재엽</small>010-7354-0206</a></li>
+    <li><span><small>팩스</small>032-564-6891</span></li>
+    <li><a href="mailto:woduq5243@naver.com"><small>이메일</small>woduq5243@naver.com</a></li>
+    <li><a href="#visit"><small>오시는 길</small>인천 서해구 사렴로21번길 20</a></li>
+  </ul>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="v-title">
+  <div class="visit-copy">
+    <p class="eyebrow">LOCATION</p>
+    <h2 class="h-xl" id="v-title">오시는 길</h2>
+    <address>인천광역시 서해구 사렴로21번길 20<br><small>경서동 684-8 · 우편번호 22743</small></address>
+    <div class="visit-links">
+      <a class="big-btn" href="https://map.kakao.com/link/to/25911737">길찾기 <i>↗</i></a>
+      <a class="map-link" href="https://map.kakao.com/link/map/25911737">카카오맵에서 보기 ↗</a>
+    </div>
+  </div>
+  <iframe class="visit-map" title="두오산업 위치를 표시한 카카오맵" src="location-map.html" loading="lazy"></iframe>
+</section>
+</main>
+
+<footer><div><strong>두오산업</strong> · 인천광역시 서해구 사렴로21번길 20 (경서동 684-8)<br>담당자 이재엽 010-7354-0206 · 팩스 032-564-6891 · woduq5243@naver.com</div><div>사이트의 제품·공정 사진은 AI로 만든 예시입니다. © DUO INDUSTRY. 시안 2안</div></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const gnb=document.getElementById('gnb');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+addEventListener('scroll',()=>gnb.classList.toggle('line',scrollY>10),{passive:true});
+document.querySelector('.menu').onclick=e=>{const o=gnb.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>gnb.classList.remove('open'));
+
+// reduced motion: no autoplaying film, poster stays
+if(reduce.matches)document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+
+// accordion: panel opens on hover (pointer devices), click, Enter/Space; the inner link goes to contact
+const pns=[...document.querySelectorAll('#acc .pn')];
+function open(p){pns.forEach(x=>{const on=x===p;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on);x.querySelector('.acc-link').tabIndex=on?0:-1})}
+pns.forEach(p=>{
+  // hover-open only in the side-by-side layout; in the stacked layout opening shifts panels under the pointer
+  p.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover) and (min-width:901px)').matches)open(p)});
+  p.addEventListener('click',e=>{if(!e.target.closest('.acc-link'))open(p)});
+  p.addEventListener('keydown',e=>{if(e.target===p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(p)}});
+});
+
+// marquee runs only while visible
+const band=document.querySelector('.band');
+new IntersectionObserver(([e])=>band.classList.toggle('paused',!e.isIntersecting)).observe(band);
+
+if(!window.gsap)return; // without GSAP the page stays fully readable and static
+gsap.registerPlugin(ScrollTrigger);
+
+// process: the step in the middle of the viewport picks the sticky image (state, not motion, so it runs always)
+const imgs=[...document.querySelectorAll('#stepsMedia img')],steps=[...document.querySelectorAll('.step')],no=document.getElementById('stepNo'),media=document.getElementById('stepsMedia');
+steps.forEach((st,i)=>ScrollTrigger.create({trigger:st,start:'top 55%',end:'bottom 55%',onToggle:s=>{if(!s.isActive)return;
+  steps.forEach((x,k)=>x.classList.toggle('on',k===i));imgs.forEach((x,k)=>x.classList.toggle('on',k===i));
+  no.textContent='0'+(i+1);media.style.setProperty('--s',i+1)}}));
+
+const mm=gsap.matchMedia();
+mm.add('(prefers-reduced-motion: no-preference)',()=>{
+  const mobile=innerWidth<900;
+  // hero headline: each line rises out of its mask, then the lead
+  gsap.timeline({defaults:{ease:'power4.out'}})
+    .from('.hero h1 .ln>span',{yPercent:110,duration:1,stagger:.12})
+    .from('.hero .eyebrow, .hero-lead',{y:20,autoAlpha:0,duration:.8,stagger:.1},'-=.6');
+
+  // hero film: inset card grows to full bleed, video settles, caption lands last
+  const film=document.getElementById('film');
+  gsap.timeline({scrollTrigger:{trigger:film,start:'top 80px',end:()=>'+='+(film.offsetHeight-innerHeight)*.75,scrub:.6,invalidateOnRefresh:true}})
+    .fromTo('#filmBox',{width:()=>film.clientWidth-2*parseFloat(getComputedStyle(film.parentElement).paddingLeft),height:mobile?'78%':'72%',borderRadius:32},{width:()=>film.clientWidth,height:'100%',borderRadius:0,ease:'none'},0)
+    .fromTo('#filmBox video',{scale:1.08},{scale:1,ease:'none'},0)
+    .from('#filmBox figcaption',{y:mobile?12:28,autoAlpha:0,duration:.3},.65);
+
+  // section headings and the contact card: one quiet rule everywhere
+  gsap.utils.toArray('.head, .about-split > div, .contact > div, .visit-copy').forEach(g=>
+    gsap.from(g.children,{y:mobile?18:34,autoAlpha:0,duration:.85,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:g.closest('.contact')||g,start:'top 82%',once:true}}));
+  gsap.from('.contact',{y:48,autoAlpha:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.contact',start:'top 82%',once:true}});
+  gsap.from('.why li',{y:30,autoAlpha:0,duration:.7,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'.why',start:'top 85%',once:true}});
+  gsap.from('.acc .pn',{y:40,autoAlpha:0,duration:.8,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'#acc',start:'top 85%',once:true}});
+
+  // stats: count up once; final values live in the HTML and in .sr for screen readers
+  gsap.utils.toArray('.count').forEach((el,i)=>{const to=+el.dataset.to,o={v:0};
+    gsap.to(o,{v:to,duration:to>100?1.8:1.1,delay:i*.1,ease:'power2.out',
+      scrollTrigger:{trigger:'.stats',start:'top 85%',once:true},
+      onStart:()=>el.textContent='0',onUpdate:()=>el.textContent=Math.round(o.v)})});
+  gsap.set('.count',{textContent:'0'});
+});
+});
+</script>
+</body>
+</html>
